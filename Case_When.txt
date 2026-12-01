@@ -1,0 +1,10 @@
+SELECT
+    name,
+    salary,
+    CASE
+        WHEN salary > 40000 THEN 'Eligible'
+        ELSE 'Not Eligible'
+    END AS Salary_Status
+FROM Employee
+ORDER BY salary DESC
+LIMIT 3;
