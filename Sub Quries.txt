@@ -1,0 +1,39 @@
+CREATE TABLE Employee (
+    EmployeeID INT,
+    EmployeeName VARCHAR(50),
+    Salary INT,
+    DepartmentID INT
+);
+
+INSERT INTO Employee VALUES
+(1, 'Amit', 50000, 101),
+(2, 'Rahul', 60000, 102),
+(3, 'Priya', 75000, 101),
+(4, 'Neha', 45000, 103),
+(5, 'Karan', 90000, 102),
+(6, 'Sneha', 55000, 103),
+(7, 'Raj', 80000, 101),
+(8, 'Ankit', 40000, 104);
+
+CREATE TABLE Department (
+    DepartmentID INT,
+    DepartmentName VARCHAR(50)
+);
+
+INSERT INTO Department VALUES
+(101, 'IT'),
+(102, 'HR'),
+(103, 'Finance'),
+(104, 'Sales');
+
+SELECT * FROM Employee;
+
+SELECT * FROM Department;
+
+select EmployeeName , Salary
+from Employee e
+where e.salary > (select avg(salary) from Employee);
+
+select EmployeeName , Salary , DepartmentID
+from Employee e
+where salary > (select avg(salary) from Employee where e.DepartmentID=d.DepartmentID);
