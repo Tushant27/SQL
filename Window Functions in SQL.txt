@@ -1,0 +1,21 @@
+Window Functions in SQL
+
+SQL window functions allow performing calculations across a set of rows that are related to the current row, without collapsing the result into a single value. They are commonly used for tasks like aggregates, rankings and running totals. The OVER clause defines the “window” of rows for the calculation. It can:
+
+PARTITION BY: It divides the data into groups using PARTITION BY.
+ORDER BY: It specifies the order of rows within each group using ORDER BY.
+With this, functions such as SUM(), AVG(), ROW_NUMBER(), RANK() and DENSE_RANK() can be applied in a controlled way.
+
+Syntax
+SELECT column_name1, 
+       window_function(column_name2) 
+       OVER ([PARTITION BY column_name3] [ORDER BY column_name4]) AS new_column
+FROM table_name;
+
+window_function: Function used for calculation/ranking
+column_name1: Column(s) to display
+column_name2: Function column
+column_name3: PARTITION BY column
+column_name4: ORDER BY column
+new_column: Result alias
+table_name: Source table
