@@ -1,0 +1,26 @@
+create database DE;
+use DE ;
+
+drop table New_Category;
+
+CREATE TABLE New_Category (
+    empid INT,
+    name VARCHAR(10),
+    dept VARCHAR(50),
+    salary int
+);
+
+INSERT INTO New_Category (empid,name, dept,salary)
+VALUES
+(100, 'Anil','IT',1000),
+(200, 'Ahay','IT',2000),
+(500, 'YOYO','CS',3000),
+(700, 'RAJ','CS',4000),
+(200, 'TUSHANT','EE',5000),
+(300, 'BADSHAA','CS',6000),
+(500, 'DIVINE','IT',7000);
+
+select * from New_Category;
+
+select *, row_number() OVER (order by salary desc ) as rn
+from New_Category;
