@@ -4,7 +4,7 @@ from New_Category
 group by dept)
 
 select 
-    n.empid,n.name,n.dept.salary , a.avg_salary
+    n.empid,n.name,n.dept,n.salary , a.avg_salary
 from New_Category n
 join 
      avg_sal a ON n.dept=a.dept;
