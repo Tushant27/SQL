@@ -1,0 +1,10 @@
+with avg_sal as(
+select dept,avg(salary) as avg_salary
+from New_Category 
+group by dept)
+
+select 
+    n.empid,n.name,n.dept.salary , a.avg_salary
+from New_Category n
+join 
+     avg_sal a ON n.dept=a.dept;
