@@ -7,4 +7,6 @@ select
     n.empid,n.name,n.dept,n.salary , a.avg_salary
 from New_Category n
 join 
-     avg_sal a ON n.dept=a.dept;
+     avg_sal a ON n.dept=a.dept
+where
+     n.salary > a.avg_salary ;
