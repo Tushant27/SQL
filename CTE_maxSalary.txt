@@ -1,7 +1,12 @@
-select 
-    n.empid,n.name,n.dept,n.salary , m.max_salary
-from New_Category n
-join 
-     max_sal m ON n.dept=m.dept
-where
-     n.salary = m.max_salary;  
+ with Maxsalary as(
+    select Department , max(salary) as max_sal
+    from Employee 
+    group by Department)
+    
+    select 
+    e.EmployeeName , e.Department ,e.salary
+    from Employee e
+    join
+    Maxsalary m ON e.department= m.department
+    where 
+    e.salary=m.max_sal; 
