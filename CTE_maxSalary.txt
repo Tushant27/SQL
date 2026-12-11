@@ -1,0 +1,7 @@
+select 
+    n.empid,n.name,n.dept,n.salary , m.max_salary
+from New_Category n
+join 
+     max_sal m ON n.dept=m.dept
+where
+     n.salary = m.max_salary;  
